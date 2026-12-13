@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BrandAI - AI Brand Analyzer and Social Media Generator">
+    <title>BrandAI - AI-powered Brand Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="landing-nav">
+      <a class="brand" href="index.html" aria-label="BrandAI home">
+        <span class="brand-mark"><i class="bi bi-stars"></i></span>
+        <span class="brand-name">Brand<span>AI</span></span>
+      </a>
+      <div class="landing-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Setup</a>
+      </div>
+      <a class="btn-primary-custom" href="dashboard.html">Open Dashboard</a>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="hero-badge"><i class="bi bi-stars"></i> AI-powered brand intelligence</span>
+          <h1>Build a stronger brand<br>with <span>smarter insights.</span></h1>
+          <p>Analyze your brand presence and create engaging, on-brand social content in minutes.</p>
+          <form class="landing-url-form" action="analyzer.html" method="get">
+            <label for="businessWebsite">Business website URL</label>
+            <div class="landing-url-controls">
+              <div class="landing-url-input">
+                <i class="bi bi-globe2" aria-hidden="true"></i>
+                <input id="businessWebsite" name="website" type="url" placeholder="Enter your business website URL" required>
+              </div>
+              <button class="btn-primary-custom" type="submit">Analyze My Brand <i class="bi bi-arrow-right"></i></button>
+            </div>
+          </form>
+          <div class="hero-actions">
+            <a class="btn-secondary-custom" href="chat.html"><i class="bi bi-chat-dots"></i> Try BrandAI Chat</a>
+          </div>
+        </div>
+        <div class="hero-preview">
+          <article class="preview-card">
+            <p class="preview-sample-label"><i class="bi bi-globe2"></i> WHAT A REAL ANALYSIS EXTRACTS</p>
+            <div class="preview-card-head">
+              <div class="brand-cell"><span class="brand-logo lime"><i class="bi bi-globe2"></i></span><div><strong>Website brand profile</strong><small>Populated from your submitted URL</small></div></div>
+              <span class="profile-mode-badge">No canned metrics</span>
+            </div>
+            <div class="preview-fields">
+              <div><span class="preview-field-icon"><i class="bi bi-card-text"></i></span><span><strong>Business details</strong><small>Description and industry from public sources</small></span></div>
+              <div><span class="preview-field-icon"><i class="bi bi-box-seam"></i></span><span><strong>Products &amp; services</strong><small>Structured information found on your site</small></span></div>
+              <div><span class="preview-field-icon"><i class="bi bi-palette"></i></span><span><strong>Visual identity</strong><small>Logo, colors, typography, and visual theme</small></span></div>
+              <div><span class="preview-field-icon"><i class="bi bi-people"></i></span><span><strong>Audience &amp; competitors</strong><small>Shown when supported by website data or configured AI</small></span></div>
+            </div>
+            <p class="preview-data-note">No business results appear until you submit a website for analysis.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="feature-section" id="features">
+        <p class="eyebrow">ONE PLATFORM. EVERY INSIGHT.</p>
+        <h2>Everything you need to grow your brand</h2>
+        <div class="feature-grid">
+          <article><span class="stat-icon purple"><i class="bi bi-search"></i></span><h3>Brand Analysis</h3><p>Extract business details, products and services, visual identity, and available audience insights.</p></article>
+          <article><span class="stat-icon blue"><i class="bi bi-magic"></i></span><h3>AI Content</h3><p>Generate polished social copy and campaign images grounded in your saved brand profile.</p></article>
+          <article><span class="stat-icon green"><i class="bi bi-chat-square-text"></i></span><h3>Brand Assistant</h3><p>Request social copy and campaign visuals grounded in your saved brand profile.</p></article>
+        </div>
+      </section>
+
+      <section class="landing-details" id="how-it-works">
+        <div class="landing-section-heading">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>From brand details to your next big idea</h2>
+          <p>A clear, simple workflow to help you understand your brand and move forward with confidence.</p>
+        </div>
+        <div class="landing-steps">
+          <article><span class="step-number">01</span><span class="step-icon"><i class="bi bi-globe2"></i></span><h3>Share your website</h3><p>Enter your business URL to get started with your brand workspace.</p></article>
+          <article><span class="step-number">02</span><span class="step-icon"><i class="bi bi-bar-chart-line"></i></span><h3>Explore your insights</h3><p>Review website-derived details, brand colors, products, and available AI enrichment.</p></article>
+          <article><span class="step-number">03</span><span class="step-icon"><i class="bi bi-stars"></i></span><h3>Build your next move</h3><p>Use your insights to shape a consistent brand and stronger content.</p></article>
+        </div>
+      </section>
+
+      <section class="pricing-section" id="pricing">
+        <div class="pricing-copy">
+          <p class="eyebrow">SIMPLE START</p>
+          <h2>Run BrandAI with your own services.</h2>
+          <p>Connect MongoDB for saved profiles and configure an AI provider key for enrichment, social copy, and image generation.</p>
+        </div>
+        <article class="pricing-card">
+          <div class="pricing-card-heading"><div><span class="pricing-kicker">YOUR ENVIRONMENT</span><h3>Self-hosted workspace</h3></div><span class="pricing-price">Setup</span></div>
+          <p class="pricing-description">The app uses the services and provider credentials you configure.</p>
+          <ul>
+            <li><i class="bi bi-check2"></i> Brand analysis workspace</li>
+            <li><i class="bi bi-check2"></i> Saved website brand profiles</li>
+            <li><i class="bi bi-check2"></i> Brand-aware copy and image generation</li>
+            <li><i class="bi bi-info-circle"></i> Provider usage may incur charges on your account</li>
+          </ul>
+          <a class="btn-primary-custom" href="dashboard.html">Open Dashboard <i class="bi bi-arrow-right"></i></a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="BrandAI home"><span class="brand-mark"><i class="bi bi-stars"></i></span><span class="brand-name">Brand<span>AI</span></span></a>
+          <p>Clearer brand insights. More confident content.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Setup</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 BrandAI. All rights reserved.</span><span>Built for thoughtful brands.</span></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

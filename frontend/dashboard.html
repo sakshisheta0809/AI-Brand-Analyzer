@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - BrandAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+  <body class="dashboard-page" data-requires-auth>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark"><i class="bi bi-stars"></i></span><span class="brand-name">Brand<span>AI</span></span></a>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="dashboard.html" aria-current="page"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+          <a class="nav-item" href="analyzer.html"><i class="bi bi-search"></i><span>Brand Analyzer</span></a>
+          <a class="nav-item" href="chat.html"><i class="bi bi-chat-square-text"></i><span>AI Chat</span></a>
+        </nav>
+        <div class="sidebar-footer"><div class="workspace-note"><i class="bi bi-stars"></i><span>Brand analysis workspace</span></div></div>
+      </aside>
+      <div class="main-panel">
+        <header class="topbar">
+          <button class="icon-btn d-lg-none" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list"></i></button>
+          <div class="topbar-actions ms-auto"><span class="workspace-label"><i class="bi bi-grid-1x2"></i> <span id="workspaceName">Brand workspace</span></span><button class="logout-button" id="logoutButton" type="button">Sign out</button></div>
+        </header>
+        <main class="content">
+          <p class="auth-guard-status" id="authGuardStatus" role="alert" hidden></p>
+          <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Welcome to your dashboard <span>👋</span></h1><p class="heading-subtitle">A live overview of saved brand analyses.</p></div><a class="btn-primary-custom" href="analyzer.html"><i class="bi bi-plus-lg"></i> New Analysis</a></div>
+          <p class="dashboard-status" id="dashboardStatus" role="status" aria-live="polite" hidden></p>
+          <div class="row g-3 stat-grid" role="group" aria-label="Saved brand analysis statistics">
+            <div class="col-sm-6 col-xl-3"><article class="stat-card"><div class="stat-icon purple"><i class="bi bi-search"></i></div><div><p>Brands Analyzed</p><h2 id="totalAnalyses">—</h2></div></article></div>
+            <div class="col-sm-6 col-xl-3"><article class="stat-card"><div class="stat-icon blue"><i class="bi bi-box-seam"></i></div><div><p>Products &amp; Services</p><h2 id="productsCount">—</h2></div></article></div>
+            <div class="col-sm-6 col-xl-3"><article class="stat-card"><div class="stat-icon green"><i class="bi bi-diagram-3"></i></div><div><p>Competitor Suggestions</p><h2 id="competitorsCount">—</h2></div></article></div>
+            <div class="col-sm-6 col-xl-3"><article class="stat-card"><div class="stat-icon orange"><i class="bi bi-clock-history"></i></div><div><p>Latest Analysis</p><h2 class="stat-value-date" id="latestAnalysisDate">—</h2></div></article></div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-xl-8"><article class="panel chart-panel"><div class="panel-heading"><div><h2>Analysis Activity</h2><p>Saved profiles · last 7 days</p></div><span class="chart-live-label" id="chartSummary">Loading</span></div><div class="chart-wrap"><div class="chart-y" id="chartYAxis"><span>—</span><span>—</span><span>—</span><span>—</span><span>0</span></div><div class="chart-area"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg id="activityChart" viewBox="0 0 700 240" preserveAspectRatio="none" role="img" aria-label="Brand analyses saved in the last seven days"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#17251F" stop-opacity=".2"></stop><stop offset="1" stop-color="#17251F" stop-opacity="0"></stop></linearGradient></defs><path class="chart-fill" id="chartFill"></path><path class="chart-line" id="chartLine"></path></svg><p class="chart-empty-state" id="chartEmptyState" hidden>Your saved analyses will appear here.</p><div class="chart-x" id="chartXAxis"></div></div></div></article></div>
+            <div class="col-xl-4"><article class="panel quick-panel"><div class="panel-heading"><div><h2>Quick Actions</h2><p>Start your next task</p></div></div><a class="quick-action" href="analyzer.html"><span class="quick-icon purple"><i class="bi bi-search"></i></span><span><strong>Analyze Brand</strong><small>Extract website brand details</small></span><i class="bi bi-chevron-right"></i></a><a class="quick-action" href="chat.html"><span class="quick-icon blue"><i class="bi bi-chat-square-text"></i></span><span><strong>Ask BrandAI</strong><small>Generate on-brand social content</small></span><i class="bi bi-chevron-right"></i></a></article></div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-xl-7">
+              <article class="panel recent-panel">
+                <div class="panel-heading">
+                  <div><h2>Recent Brand Analyses</h2><p>Latest saved profiles</p></div>
+                  <a class="text-button" href="analyzer.html">New analysis <i class="bi bi-arrow-up-right"></i></a>
+                </div>
+                <div class="table-responsive">
+                  <table class="table activity-table mb-0" aria-label="Recent saved brand analyses">
+                    <thead><tr><th>Brand</th><th>Industry</th><th>Website</th><th>Analyzed</th></tr></thead>
+                    <tbody id="analysisRows"><tr><td colspan="4">Loading saved profiles…</td></tr></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+            <div class="col-xl-5">
+              <article class="panel brand-profile-card">
+                <div class="panel-heading">
+                  <div><h2>Latest Brand Profile</h2><p id="profileDate">Saved profile details</p></div>
+                  <span class="profile-sample-tag" id="profileIndustry">—</span>
+                </div>
+                <div class="brand-profile-summary">
+                  <img class="brand-profile-logo" id="profileLogo" alt="" hidden>
+                  <span class="brand-logo lime" id="profileInitial">—</span>
+                  <div><h3 id="profileName">No brand analyzed yet</h3><a class="brand-profile-url" id="profileUrl" href="#" hidden></a></div>
+                </div>
+                <p class="brand-profile-description" id="profileDescription">Analyze a public website to build your first brand profile.</p>
+                <div class="brand-profile-tags" id="profileColors"></div>
+                <div class="brand-profile-footer">
+                  <div><span id="profileProducts">Products &amp; services</span><strong id="profileProductCount">—</strong></div>
+                  <a class="btn-primary-custom" id="profileLink" href="analyzer.html">Analyze a brand <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

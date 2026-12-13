@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Chat - BrandAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+  <body class="chat-page" data-requires-auth>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar"><a class="brand" href="index.html" aria-label="BrandAI home"><span class="brand-mark"><i class="bi bi-stars"></i></span><span class="brand-name">Brand<span>AI</span></span></a><nav class="sidebar-nav" aria-label="Main navigation"><a class="nav-item" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a><a class="nav-item" href="analyzer.html"><i class="bi bi-search"></i><span>Brand Analyzer</span></a><a class="nav-item active" href="chat.html" aria-current="page"><i class="bi bi-chat-square-text"></i><span>AI Chat</span></a></nav><div class="sidebar-footer"><div class="workspace-note"><i class="bi bi-stars"></i><span>Brand analysis workspace</span></div></div></aside>
+      <div class="main-panel">
+        <header class="topbar"><button class="icon-btn d-lg-none" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list"></i></button><div class="topbar-actions ms-auto"><span class="workspace-label"><i class="bi bi-grid-1x2"></i> <span id="workspaceName">Brand workspace</span></span><button class="logout-button" id="logoutButton" type="button">Sign out</button></div></header>
+        <main class="content chat-content">
+          <p class="auth-guard-status" id="authGuardStatus" role="alert" hidden></p>
+          <div class="page-heading"><div><p class="eyebrow">AI BRAND ASSISTANT</p><h1>Chat with BrandAI</h1><p class="heading-subtitle">Ask for campaign ideas, messaging, or brand guidance.</p></div></div>
+          <div class="chat-workspace">
+            <article class="panel chat-panel">
+              <div class="chat-brand-bar">
+                <label for="chatBrandSelect">Brand profile</label>
+                <select class="form-select" id="chatBrandSelect" aria-describedby="chatBrandHelp">
+                  <option value="">Loading saved brands…</option>
+                </select>
+                <small id="chatBrandHelp">Choose a saved profile to generate brand-aware content.</small>
+              </div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <section class="chat-welcome" id="chatWelcome">
+                  <span class="welcome-mark"><i class="bi bi-stars"></i></span>
+                  <p class="welcome-eyebrow">YOUR BRAND CREATIVE STUDIO</p>
+                  <h2>What are we creating today?</h2>
+                  <p>Choose one of your saved brand profiles, then ask for campaign copy and a matching social image.</p>
+                  <span class="preview-mode-label"><i class="bi bi-info-circle"></i> Works with local BrandAI rendering</span>
+                </section>
+              </div>
+              <div class="suggestion-list" aria-label="Suggested prompts">
+                <button type="button" data-prompt="Generate a recap post for my business">Generate a recap post for my business</button>
+                <button type="button" data-prompt="Create a product launch post">Create a product launch post</button>
+                <button type="button" data-prompt="Generate an Instagram promotional post">Generate an Instagram promotional post</button>
+              </div>
+              <form class="chat-form" id="chatForm">
+                <label class="visually-hidden" for="chatInput">Message BrandAI</label>
+                <input class="form-control" id="chatInput" placeholder="Ask BrandAI anything..." autocomplete="off" maxlength="2000" disabled>
+                <button class="btn-primary-custom" id="sendMessageButton" type="submit" aria-label="Send message" disabled><i class="bi bi-send"></i></button>
+              </form>
+              <p class="chat-status" id="chatStatus" role="status" aria-live="polite" hidden></p>
+            </article>
+            <aside class="panel image-preview-panel" aria-labelledby="imagePreviewTitle">
+              <div class="preview-panel-heading">
+                <div><p class="preview-panel-kicker">SOCIAL CONTENT</p><h2 id="imagePreviewTitle">Image preview</h2></div>
+                <span class="preview-mode-label compact" id="imageStatusLabel">No image yet</span>
+              </div>
+              <div class="generated-image-placeholder" id="generatedImagePlaceholder" role="img" aria-label="A generated social media image will appear here">
+                <span class="image-orbit orbit-one"></span><span class="image-orbit orbit-two"></span>
+                <div class="image-placeholder-content">
+                  <span class="image-placeholder-icon"><i class="bi bi-image"></i></span>
+                  <small>YOUR NEXT CAMPAIGN</small>
+                  <h3>Visuals made<br>for your brand.</h3>
+                  <span class="image-placeholder-caption">Generated image will appear here</span>
+                </div>
+              </div>
+              <img class="generated-image" id="generatedImage" alt="Generated social media image" hidden>
+              <p class="generated-caption" id="generatedCaption" hidden></p>
+              <p class="image-preview-help" id="imagePreviewHelp">Select a brand profile and send a prompt to generate social artwork.</p>
+              <div class="image-preview-actions">
+                <button class="btn-primary-custom" id="regenerateImageButton" type="button" disabled><i class="bi bi-arrow-clockwise"></i> Regenerate image</button>
+                <button class="image-download-button" id="downloadImageButton" type="button" disabled><i class="bi bi-download"></i> Download</button>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="js/main.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/chat.js"></script>
+  </body>
+</html>
